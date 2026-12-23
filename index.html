@@ -7,35 +7,6 @@
     <title>me</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
-<script>
-const SUPABASE_URL = "https://mfgmfoamgcqggigtbhco.supabase.co";
-const SUPABASE_KEY = "sb_publishable_aWgCXEEXIV4Lfx6mrgmmsQ_0h8yV0GJ";
-
-const links = {
-    ".insta": "instagram",
-    ".tiktok": "tiktok",
-    ".facebook": "facebook"
-};
-
-Object.entries(links).forEach(([selector, platform]) => {
-    document.querySelectorAll(selector).forEach(link => {
-        link.addEventListener("click", () => {
-            fetch(`${SUPABASE_URL}/rest/v1/link_clicks`, {
-                method: "POST",
-                headers: {
-                    "apikey": SUPABASE_KEY,
-                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=minimal"
-                },
-                body: JSON.stringify({ platform }),
-                keepalive: true
-            }).catch(console.error);
-        });
-    });
-});
-</script>
-</body>
 <body>
     <div class="background"></div>
     <div class="content">
@@ -64,5 +35,41 @@ Object.entries(links).forEach(([selector, platform]) => {
 <footer>
     <p class="footer-text">© 2026 Hassen. All rights reserved.</p>
 </footer>
+    <script>
+    const SUPABASE_URL = "https://mfgmfoamgcqggigtbhco.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_aWgCXEEXIV4Lfx6mrgmmsQ_0h8yV0GJ";
+    
+    const links = {
+        ".insta": "instagram",
+        ".tiktok": "tiktok",
+        ".facebook": "facebook"
+    };
+    
+    Object.entries(links).forEach(([selector, platform]) => {
+        document.querySelectorAll(selector).forEach(link => {
+            link.addEventListener("click", () => {
+                fetch(`${SUPABASE_URL}/rest/v1/link_clicks`, {
+                    method: "POST",
+                    headers: {
+                        "apikey": SUPABASE_KEY,
+                        "Content-Type": "application/json",
+                        "Prefer": "return=minimal"
+                    },
+                    body: JSON.stringify({ platform }),
+                    keepalive: true
+                })
+                .then(async response => {
+                    if (!response.ok) {
+                        console.error("Supabase error:", response.status,
+                            await response.text());
+                    } else {
+                        console.log("Click recorded:", platform);
+                    }
+                })
+                .catch(error => console.error("Tracking error:", error));
+            });
+        });
+    });
+    </script>
 </body> 
 </html>
